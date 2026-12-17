@@ -33,5 +33,5 @@
     "--query-driver=**",
     "--compile-commands-dir=z:\\Prof\\lucidarme\\esp-idf-can-send\\build"
   ],
-  "idf.flashType": "JTAG"
+  "idf.flashType": "UART"
 }

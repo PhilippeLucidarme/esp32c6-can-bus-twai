@@ -18,7 +18,7 @@
 #define CAN_BITRATE_HZ 500000
 
 #define LED_GPIO GPIO_NUM_15
-#define LED_ON_LEVEL 0   // Active-low sur XIAO ESP32-C6
+#define LED_ON_LEVEL 0   // Active-low on XIAO ESP32-C6
 #define LED_OFF_LEVEL 1
 #define LED_PULSE_MS 100
 
@@ -89,7 +89,7 @@ void app_main(void)
         .tx_queue_depth = 4,
         .flags = {
             .enable_self_test = 0,
-            .enable_listen_only = 0, // Doit rester à 0 pour acquitter (ACK) les trames reçues
+            .enable_listen_only = 0, // Must stay 0 to acknowledge (ACK) received frames
         },
     };
 
@@ -102,7 +102,7 @@ void app_main(void)
     ESP_ERROR_CHECK(twai_node_register_event_callbacks(twai_node, &cbs, rx_queue));
     ESP_ERROR_CHECK(twai_node_enable(twai_node));
 
-    ESP_LOGI(TAG, "Récepteur CAN actif (TX=GPIO19, RX=GPIO20, %d bit/s)", CAN_BITRATE_HZ);
+    ESP_LOGI(TAG, "CAN receiver active (TX=GPIO19, RX=GPIO20, %d bit/s)", CAN_BITRATE_HZ);
 
     can_rx_msg_t msg;
     while (1) {
@@ -115,7 +115,7 @@ void app_main(void)
                 pos += (size_t)snprintf(&hex_str[pos], sizeof(hex_str) - pos, "%02X ", msg.data[i]);
             }
 
-            ESP_LOGI(TAG, "Trame reçue | ID=0x%03" PRIX32 " (%s) DLC=%" PRIu32 " | Données: %s",
+            ESP_LOGI(TAG, "Frame received | ID=0x%03" PRIX32 " (%s) DLC=%" PRIu32 " | Data: %s",
                      msg.id,
                      msg.ide ? "EXT" : "STD",
                      msg.dlc,
